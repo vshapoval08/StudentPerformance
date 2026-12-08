@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:StudentPerformanceXml.ViewModels"
+             x:Class="StudentPerformanceXml.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title="Успішність студентів">
+    <ContentPage.MenuBarItems>
+        <MenuBarItem Text="Файл">
+            <MenuFlyoutItem Text="Відкрити XML…" Command="{Binding PickFileCommand}">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Ctrl" Key="O" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem Text="Зберегти результат у HTML" Command="{Binding TransformCommand}" />
+            <MenuFlyoutSeparator />
+            <MenuFlyoutItem Text="Вихід" Command="{Binding ExitCommand}" />
+        </MenuBarItem>
+        <MenuBarItem Text="Пошук">
+            <MenuFlyoutItem Text="Виконати пошук" Command="{Binding SearchCommand}">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Modifiers="Ctrl" Key="F" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem Text="Очистити" Command="{Binding ClearCommand}" />
+        </MenuBarItem>
+        <MenuBarItem Text="Довідка">
+            <MenuFlyoutItem Text="Довідка" Command="{Binding HelpCommand}">
+                <MenuFlyoutItem.KeyboardAccelerators>
+                    <KeyboardAccelerator Key="F1" />
+                </MenuFlyoutItem.KeyboardAccelerators>
+            </MenuFlyoutItem>
+            <MenuFlyoutItem Text="Про програму" Command="{Binding AboutCommand}" />
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+
+    <Grid ColumnDefinitions="340,*" RowDefinitions="Auto,*"
+          Padding="16" ColumnSpacing="16" RowSpacing="12">
+
+        <HorizontalStackLayout Grid.ColumnSpan="2" Spacing="8">
+            <Button Text="Відкрити XML…" Command="{Binding PickFileCommand}" />
+            <Button Text="Пошук" Command="{Binding SearchCommand}" />
+            <Button Text="У HTML" Command="{Binding TransformCommand}" />
+            <Button Text="Clear" Command="{Binding ClearCommand}" />
+            <Button Text="Вихід" Command="{Binding ExitCommand}" />
+            <Button Text="Довідка" Command="{Binding HelpCommand}" />
+            <Label Text="{Binding FileName, StringFormat='Файл: {0}'}"
+                   VerticalOptions="Center" Margin="12,0,0,0" />
+        </HorizontalStackLayout>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="6">
+                <Label Text="Спосіб пошуку" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding StrategyNames}"
+                        SelectedIndex="{Binding SelectedStrategyIndex}" />
+
+                <Label Text="ПІ (ключове слово)" FontAttributes="Bold" Margin="0,8,0,0" />
+                <Entry Text="{Binding FullName}" Placeholder="Напр.: мель" />
+
+                <Label Text="Факультет" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Catalog.Faculties}"
+                        SelectedItem="{Binding SelectedFaculty}" Title="будь-який" />
+
+                <Label Text="Кафедра" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Catalog.Departments}"
+                        SelectedItem="{Binding SelectedDepartment}" Title="будь-яка" />
+
+                <Label Text="Курс" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Catalog.Courses}"
+                        SelectedItem="{Binding SelectedCourse}" Title="будь-який" />
+
+                <Label Text="Група" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Catalog.Groups}"
+                        SelectedItem="{Binding SelectedGroup}" Title="будь-яка" />
+
+                <Label Text="Форма навчання" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Catalog.StudyForms}"
+                        SelectedItem="{Binding SelectedStudyForm}" Title="будь-яка" />
+
+                <Label Text="Дисципліна" FontAttributes="Bold" />
+                <Picker ItemsSource="{Binding Catalog.Disciplines}"
+                        SelectedItem="{Binding SelectedDiscipline}" Title="будь-яка" />
+
+                <Label Text="Оцінка (від / до)" FontAttributes="Bold" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Entry Text="{Binding MinGradeText}" Placeholder="0" Keyboard="Numeric" />
+                    <Entry Grid.Column="1" Text="{Binding MaxGradeText}" Placeholder="100" Keyboard="Numeric" />
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Editor Grid.Row="1" Grid.Column="1"
+                Text="{Binding Output}" IsReadOnly="True"
+                FontFamily="Consolas" />
+    </Grid>
+</ContentPage>
